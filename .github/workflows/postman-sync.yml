@@ -1,0 +1,17 @@
+name: Automated Cloud Workspace Update
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  update-workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update Postman Workspace
+        run: |
+          curl -L -o postman-cli-linux-x64.tar.gz https://dl-cli.pstmn.io/download/latest/linux64
+          tar -xzf postman-cli-linux-x64.tar.gz
+          ./postman-cli login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
+          ./postman-cli workspace push -y

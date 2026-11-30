@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/refresh-token"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": "{{refreshToken}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Renueva accessToken y refreshToken', () => {
+        const body = pm.response.json();
+        pm.expect(body.tokens).to.be.an('object');
+        pm.expect(body.tokens.accessToken).to.be.a('string').and.not.empty;
+        pm.expect(body.tokens.refreshToken).to.be.a('string').and.not.empty;
+        pm.environment.set('accessToken', body.tokens.accessToken);
+        pm.environment.set('refreshToken', body.tokens.refreshToken);
+      });
+    language: text/javascript
+order: 3000

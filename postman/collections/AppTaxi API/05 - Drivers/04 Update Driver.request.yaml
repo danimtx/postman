@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/drivers/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: "{{driverId}}"
+body:
+  type: json
+  content: |-
+    {
+      "address": "Zona Miraflores, Calle 3 #45",
+      "affiliateType": "SOCIO_TITULAR"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Actualiza dirección del conductor', () => {
+        const body = pm.response.json();
+        pm.expect(body.profile.address).to.eql('Zona Miraflores, Calle 3 #45');
+      });
+    language: text/javascript
+order: 4000

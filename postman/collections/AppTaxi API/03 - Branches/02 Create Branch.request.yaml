@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/branches"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "departmentCode": "SC",
+      "name": "Sucursal Santa Cruz",
+      "tariffStrategy": "TAXIMETER"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea sucursal departamental válida', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.departmentCode).to.eql('SC');
+        pm.environment.set('newBranchId', body.id);
+      });
+    language: text/javascript
+order: 2000

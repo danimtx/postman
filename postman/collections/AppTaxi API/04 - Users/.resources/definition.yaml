@@ -1,0 +1,3 @@
+$kind: collection
+description: Gestión de administradores regionales (BRANCH_ADMIN), perfil propio y estado de usuarios.
+order: 4000

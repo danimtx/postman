@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/drivers/:id/verify"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: "{{driverId}}"
+body:
+  type: json
+  content: |-
+    {
+      "status": "APPROVED",
+      "notes": "CI anverso y reverso legibles y vigentes."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Aprueba verificación documental del conductor', () => {
+        const body = pm.response.json();
+        pm.expect(body.profile.verificationStatus).to.eql('APPROVED');
+      });
+    language: text/javascript
+order: 5000

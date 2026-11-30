@@ -1,0 +1,3 @@
+$kind: collection
+description: Subida de foto de perfil (bucket público avatars) y fotos de CI anverso/reverso (bucket privado driver-documents).
+order: 6000

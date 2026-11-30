@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/health"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Servicio y base de datos conectados', () => {
+        const body = pm.response.json();
+        pm.expect(body.status).to.eql('ok');
+        pm.expect(body.service).to.eql('taxiapp-backend');
+        pm.expect(body.database.connected).to.eql(true);
+      });
+    language: text/javascript
+order: 1000

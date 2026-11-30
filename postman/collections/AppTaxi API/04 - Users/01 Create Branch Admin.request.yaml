@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/users/branch-admins"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "firstName": "Carlos",
+      "lastName": "Quispe Flores",
+      "email": "admin.lp@taxiapp.bo",
+      "phone": "71500001",
+      "password": "AdminSucursal2026*"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea BRANCH_ADMIN asignado a la sucursal', () => {
+        const body = pm.response.json();
+        pm.expect(body.role).to.eql('BRANCH_ADMIN');
+        pm.expect(body.branchId).to.eql(pm.environment.get('branchId'));
+        pm.environment.set('branchAdminId', body.id);
+      });
+    language: text/javascript
+order: 1000

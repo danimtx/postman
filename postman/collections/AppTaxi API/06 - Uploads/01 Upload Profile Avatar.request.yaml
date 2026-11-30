@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/uploads/profile-avatar?targetUserId={{driverId}}"
+method: POST
+queryParams:
+  - key: targetUserId
+    value: "{{driverId}}"
+    description: Opcional para ADMIN/BRANCH_ADMIN; si se desactiva actualiza el avatar del usuario autenticado
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: ./postman/fixtures/sample-image.png
+      contentType: image/png
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Retorna avatarUrl pública en Supabase Storage', () => {
+        const body = pm.response.json();
+        pm.expect(body.avatarUrl).to.be.a('string').and.not.empty;
+      });
+    language: text/javascript
+order: 1000

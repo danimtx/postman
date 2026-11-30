@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/drivers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "firstName": "Juan Pablo",
+      "lastName": "Mamani Condori",
+      "email": "juan.conductor@taxiapp.bo",
+      "phone": "72011223",
+      "password": "Conductor2026*",
+      "birthDate": "1992-05-14",
+      "ciNumber": "8345120",
+      "ciComplement": "1A",
+      "ciIssuedDept": "LP",
+      "address": "Av. 6 de Agosto #1420, Sopocachi",
+      "affiliateType": "SOCIO_TITULAR"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea conductor con perfil y CI boliviano', () => {
+        const body = pm.response.json();
+        pm.expect(body.user.role).to.eql('DRIVER');
+        pm.expect(body.profile.ciFormatted).to.eql('8345120-1A LP');
+        pm.expect(body.profile.verificationStatus).to.eql('PENDING');
+        pm.environment.set('driverId', body.user.id);
+      });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/drivers?branchId={{branchId}}"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+  - key: verificationStatus
+    value: PENDING
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna lista de conductores filtrable por sucursal', () => {
+        const body = pm.response.json();
+        pm.expect(body).to.be.an('array');
+        if (body.length > 0 && !pm.environment.get('driverId')) {
+          pm.environment.set('driverId', body[0].user.id);
+        }
+      });
+    language: text/javascript
+order: 2000

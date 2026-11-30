@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna usuario autenticado y metadatos de perfil', () => {
+        const body = pm.response.json();
+        pm.expect(body.user).to.be.an('object');
+        pm.expect(body.user.id).to.be.a('string');
+        pm.expect(body.user.role).to.be.oneOf(['ADMIN', 'BRANCH_ADMIN', 'DRIVER', 'PASSENGER']);
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,3 @@
+$kind: collection
+description: Autenticación con Supabase Auth (JWKS), registro de pasajeros, renovación de token y perfil actual.
+order: 2000

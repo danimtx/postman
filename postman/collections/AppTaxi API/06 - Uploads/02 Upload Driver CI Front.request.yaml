@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/uploads/driver-ci/:driverId/:side"
+method: POST
+pathVariables:
+  driverId: "{{driverId}}"
+  side: ci-front
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: ./postman/fixtures/sample-image.png
+      contentType: image/png
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Sube CI anverso y devuelve path + signedUrl', () => {
+        const body = pm.response.json();
+        pm.expect(body.path).to.be.a('string').and.include('ci-front');
+        pm.expect(body.signedUrl).to.be.a('string').and.not.empty;
+      });
+    language: text/javascript
+order: 2000

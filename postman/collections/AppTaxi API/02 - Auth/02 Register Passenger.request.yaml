@@ -1,0 +1,36 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register-passenger"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Ana",
+      "lastName": "Pérez Mamani",
+      "phone": "70012345",
+      "email": "ana.perez@correo.com",
+      "password": "MiPassword123*",
+      "defaultPaymentMethod": "CASH",
+      "emergencyContactName": "Luis Pérez",
+      "emergencyContactPhone": "71500002"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea pasajero con perfil y tokens', () => {
+        const body = pm.response.json();
+        pm.expect(body.user.role).to.eql('PASSENGER');
+        pm.expect(body.user.branchId).to.eql(null);
+        pm.expect(body.passengerProfile).to.be.an('object');
+        pm.expect(body.tokens.accessToken).to.be.a('string').and.not.empty;
+        pm.environment.set('passengerId', body.user.id);
+      });
+    language: text/javascript
+order: 2000

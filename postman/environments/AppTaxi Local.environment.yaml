@@ -1,0 +1,32 @@
+name: AppTaxi Local
+values:
+  - key: baseUrl
+    value: http://localhost:3000/api/v1
+    description: URL base del backend NestJS de AppTaxi
+  - key: adminIdentifier
+    value: admin@taxiapp.bo
+    description: Email o celular del ADMIN global (seed inicial)
+  - key: adminPassword
+    value: ""
+    description: Contraseña del ADMIN global (completar antes de ejecutar Login)
+  - key: accessToken
+    value: ""
+    description: JWT Access Token guardado automáticamente por Login / Refresh Token
+  - key: refreshToken
+    value: ""
+    description: Refresh Token guardado automáticamente por Login / Refresh Token
+  - key: branchId
+    value: ""
+    description: UUID de sucursal (capturado automáticamente por List Branches)
+  - key: branchAdminId
+    value: ""
+    description: UUID de BRANCH_ADMIN (capturado por Create Branch Admin)
+  - key: driverId
+    value: ""
+    description: UUID de DRIVER (capturado por Register Driver)
+  - key: passengerId
+    value: ""
+    description: UUID de PASSENGER (capturado por Register Passenger)
+  - key: newBranchId
+    value: ""
+    description: UUID de sucursal creada por Create Branch
