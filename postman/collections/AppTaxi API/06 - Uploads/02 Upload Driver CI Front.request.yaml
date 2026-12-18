@@ -1,16 +1,13 @@
 $kind: http-request
-url: "{{baseUrl}}/uploads/driver-ci/:driverId/:side"
+url: "{{baseUrl}}/uploads/driver-ci/{{driverId}}/ci-front"
 method: POST
-pathVariables:
-  driverId: "{{driverId}}"
-  side: ci-front
 body:
   type: formdata
   content:
     - type: file
       key: file
       src: ./postman/fixtures/sample-image.png
-      contentType: image/png
+      description: Imagen JPEG, PNG o WEBP del CI anverso (<= 5 MB)
 scripts:
   - type: afterResponse
     code: |-

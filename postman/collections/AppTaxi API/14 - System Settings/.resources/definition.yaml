@@ -1,0 +1,3 @@
+$kind: collection
+description: Configuración global del sistema — branding público (nombre, logo, soporte) y configuración de mapas PMTiles (protegida con JWT).
+order: 14000

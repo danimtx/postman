@@ -1,7 +1,7 @@
 $kind: collection
 description: |-
   Colección completa para probar todos los endpoints de TaxiApp Backend (/api/v1):
-  Health & Catalogs, Auth (Supabase JWKS), Sucursales (Branches), Usuarios, Conductores (Drivers) y Uploads (Storage).
+  Health & Catalogs, Auth (Supabase JWKS), Sucursales (Branches), Usuarios, Conductores (Drivers), Uploads (Storage), Vehículos y Catálogo Marca/Modelo, Socios/Inquilinos (Partners) y Móviles (Mobile Units).
 variables:
   baseUrl: http://localhost:3000/api/v1
 auth:

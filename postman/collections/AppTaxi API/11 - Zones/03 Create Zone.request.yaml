@@ -1,0 +1,22 @@
+$kind: http-request
+description: Crea una zona/polígono en una sucursal con mínimo 3 puntos { lat, lng }. Si ZONES_AUTO_CLIP=true en .env recorta automáticamente al ras de barrios vecinos y devuelve wasClipped + clippedAgainst.
+url: "{{baseUrl}}/zones"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "name": "LOS CHAPACOS",
+      "color": "#3B82F6",
+      "isActive": true,
+      "coordinates": [
+        { "lat": -21.5312, "lng": -64.7310 },
+        { "lat": -21.5325, "lng": -64.7250 },
+        { "lat": -21.5370, "lng": -64.7280 },
+        { "lat": -21.5355, "lng": -64.7335 }
+      ]
+    }
+order: 3000

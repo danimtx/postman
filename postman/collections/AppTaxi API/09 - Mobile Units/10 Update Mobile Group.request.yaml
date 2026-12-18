@@ -1,0 +1,15 @@
+$kind: http-request
+description: Actualiza nombre, rango de números (rangeStart..rangeEnd) o estado de un grupo de móvil existente.
+url: "{{baseUrl}}/mobile-groups/{{mobileGroupId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Grupo A",
+      "rangeStart": 0,
+      "rangeEnd": 17
+    }
+order: 2500

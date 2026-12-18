@@ -1,0 +1,29 @@
+$kind: http-request
+description: Actualiza datos o estado (ACTIVE, INACTIVE, MAINTENANCE) de un vehículo. Todos los campos son opcionales; al enviar modelId se actualiza la marca automáticamente.
+url: "{{baseUrl}}/vehicles/{{vehicleId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "modelId": "{{vehicleModelId}}",
+      "plate": "2458-XYZ",
+      "year": 2022,
+      "color": "Plata Metálico",
+      "status": "ACTIVE"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Actualiza datos del vehículo', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.eql(pm.environment.get('vehicleId'));
+        pm.expect(body.color).to.eql('Plata Metálico');
+      });
+    language: text/javascript
+order: 8000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/partners/{{partnerId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna detalle del socio', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.eql(pm.environment.get('partnerId'));
+      });
+    language: text/javascript
+order: 3000

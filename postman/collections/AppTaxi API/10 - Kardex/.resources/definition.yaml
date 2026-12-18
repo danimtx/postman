@@ -1,0 +1,3 @@
+$kind: collection
+description: Kardex automático de vehículos y conductores (global, por placa, por móvil y por conductor).
+order: 10000

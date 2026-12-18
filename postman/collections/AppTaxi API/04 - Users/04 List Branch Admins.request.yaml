@@ -1,0 +1,37 @@
+$kind: http-request
+description: "Lista y busca administradores de sucursal (BRANCH_ADMIN) con paginación por cursor (solo ADMIN). Soporta filtros opcionales: branchId, status, search, cursor y limit."
+url: "{{baseUrl}}/users/branch-admins?limit=25"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    disabled: true
+    description: "Opcional: filtrar por sucursal específica"
+  - key: status
+    value: ACTIVE
+    disabled: true
+    description: "Opcional: ACTIVE | INACTIVE | SUSPENDED | PENDING_VERIFICATION"
+  - key: search
+    value: ""
+    disabled: true
+    description: "Opcional: buscar por nombre, correo o celular"
+  - key: cursor
+    value: ""
+    disabled: true
+    description: "Opcional: cursor Base64URL de la siguiente página"
+  - key: limit
+    value: "25"
+    description: Registros por página (1..100, default 25)
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Devuelve data y pagination por cursor', () => {
+        const body = pm.response.json();
+        pm.expect(body.data).to.be.an('array');
+        pm.expect(body.pagination).to.have.keys(['limit', 'nextCursor', 'hasMore']);
+      });
+    language: text/javascript
+order: 4000

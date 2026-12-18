@@ -1,0 +1,33 @@
+$kind: http-request
+description: "Exporta a PDF binario (application/pdf, A4 horizontal) el kardex de vehículos. Sin plate genera el reporte global (por defecto últimos 3 meses, máximo 93 días); con plate genera la ficha individual y el kardex completo o filtrado por rango libre de ese vehículo."
+url: "{{baseUrl}}/kardex/vehicles/export/pdf?branchId={{branchId}}"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: "Sucursal a exportar (obligatorio para ADMIN en modo global; automático para BRANCH_ADMIN)"
+  - key: plate
+    value: "2458-XYZ"
+    disabled: true
+    description: "Si se activa, genera ficha individual + kardex completo de ese vehículo (rango libre)"
+  - key: brandModel
+    value: "Toyota"
+    disabled: true
+    description: "Búsqueda parcial por marca o modelo (modo global)"
+  - key: reason
+    value: "móvil"
+    disabled: true
+    description: "Búsqueda parcial por motivo"
+  - key: movementType
+    value: "ENTRY"
+    disabled: true
+    description: "Filtro por tipo: ENTRY, EXIT, SWAP, TEMP_REPLACEMENT, RETURN_TO_PRIMARY, MOBILE_NUMBER_CHANGE, VEHICLE_EDIT, PHOTO_UPDATE, PLATE_VERIFICATION_CHANGE"
+  - key: fromDate
+    value: "2026-10-01"
+    disabled: true
+    description: "Fecha inicial inclusive (YYYY-MM-DD o ISO-8601)"
+  - key: toDate
+    value: "2026-12-31"
+    disabled: true
+    description: "Fecha final inclusive (YYYY-MM-DD o ISO-8601)"
+order: 5000

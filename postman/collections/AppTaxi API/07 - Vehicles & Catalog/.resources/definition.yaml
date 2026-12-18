@@ -1,0 +1,3 @@
+$kind: collection
+description: Catálogo global de marcas/modelos (vehicle-brands, vehicle-models) y gestión de vehículos por sucursal (vehicles) con filtro onlyAvailable para emparejamiento.
+order: 7000

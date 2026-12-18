@@ -1,0 +1,11 @@
+$kind: http-request
+description: Obtiene un lote de vehículos en estado PENDING con foto de placa vigente.
+url: "{{baseUrl}}/internal/verifications/plates/pending?limit=15"
+method: GET
+headers:
+  X-Worker-Api-Key: "{{workerApiKey}}"
+queryParams:
+  limit: "15"
+auth:
+  type: noauth
+order: 1000

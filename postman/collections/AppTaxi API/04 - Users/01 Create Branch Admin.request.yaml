@@ -1,4 +1,5 @@
 $kind: http-request
+description: Crea una cuenta BRANCH_ADMIN asignada a una sucursal (solo ADMIN). La contraseña temporal se genera automáticamente en el servidor y se envía por correo vía Brevo (mustChangePassword=true).
 url: "{{baseUrl}}/users/branch-admins"
 method: POST
 headers:
@@ -10,9 +11,9 @@ body:
       "branchId": "{{branchId}}",
       "firstName": "Carlos",
       "lastName": "Quispe Flores",
-      "email": "admin.lp@taxiapp.bo",
-      "phone": "71500001",
-      "password": "AdminSucursal2026*"
+      "email": "admin.lp.demo@taxiapp.bo",
+      "phoneCountryCode": "+591",
+      "phone": "71500091"
     }
 scripts:
   - type: afterResponse
@@ -20,9 +21,10 @@ scripts:
       pm.test('Status 201 Created', () => {
         pm.response.to.have.status(201);
       });
-      pm.test('Crea BRANCH_ADMIN asignado a la sucursal', () => {
+      pm.test('Crea BRANCH_ADMIN con mustChangePassword=true', () => {
         const body = pm.response.json();
         pm.expect(body.role).to.eql('BRANCH_ADMIN');
+        pm.expect(body.mustChangePassword).to.eql(true);
         pm.expect(body.branchId).to.eql(pm.environment.get('branchId'));
         pm.environment.set('branchAdminId', body.id);
       });

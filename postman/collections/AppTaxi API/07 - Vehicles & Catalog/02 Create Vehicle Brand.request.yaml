@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/vehicle-brands"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Toyota"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea marca de vehículo y guarda vehicleBrandId', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.name).to.be.a('string');
+        pm.environment.set('vehicleBrandId', body.id);
+      });
+    language: text/javascript
+order: 2000

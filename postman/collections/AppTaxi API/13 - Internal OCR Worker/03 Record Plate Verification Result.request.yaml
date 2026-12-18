@@ -1,0 +1,20 @@
+$kind: http-request
+description: Registra el resultado de la verificación automática OCR de la placa (APPROVED o REJECTED) y audita en vehicle_kardex como Worker Automático.
+url: "{{baseUrl}}/internal/verifications/plates/{{vehicleId}}/result"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Worker-Api-Key: "{{workerApiKey}}"
+auth:
+  type: noauth
+body:
+  type: json
+  content: |-
+    {
+      "snapshotHash": "{{snapshotHash}}",
+      "status": "APPROVED",
+      "notes": "Placa verificada automáticamente (6658CAR, confianza 100%).",
+      "detectedPlate": "6658CAR",
+      "confidence": 1.0
+    }
+order: 3000

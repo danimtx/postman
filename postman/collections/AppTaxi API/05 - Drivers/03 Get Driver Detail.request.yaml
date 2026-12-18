@@ -1,18 +1,20 @@
 $kind: http-request
-url: "{{baseUrl}}/drivers/:id"
+description: Devuelve ficha completa { user, profile } sin campos repetidos (userId/branchId solo en user), con Signed URLs temporales de CI y vigencia de cuota diaria (dailyQuotaPaidUntil).
+url: "{{baseUrl}}/drivers/{{driverId}}"
 method: GET
-pathVariables:
-  id: "{{driverId}}"
 scripts:
   - type: afterResponse
     code: |-
       pm.test('Status 200 OK', () => {
         pm.response.to.have.status(200);
       });
-      pm.test('Retorna ficha completa del conductor', () => {
+      pm.test('Retorna ficha completa del conductor sin campos repetidos', () => {
         const body = pm.response.json();
         pm.expect(body.user.id).to.eql(pm.environment.get('driverId'));
         pm.expect(body.profile).to.be.an('object');
+        pm.expect(body.profile).to.not.have.property('userId');
+        pm.expect(body.profile).to.not.have.property('branchId');
+        pm.expect(body.profile).to.have.property('dailyQuotaPaidUntil');
       });
     language: text/javascript
 order: 3000

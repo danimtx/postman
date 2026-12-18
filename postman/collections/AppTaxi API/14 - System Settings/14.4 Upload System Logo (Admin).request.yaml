@@ -1,0 +1,24 @@
+$kind: http-request
+description: Sube y optimiza a PNG (<=512px) el logotipo del sistema/sindicato. Reemplaza el anterior en Supabase Storage y se refleja en Panel Admin y PDFs de Kardex. Solo ADMIN.
+url: "{{baseUrl}}/uploads/system-logo"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: ./postman/fixtures/sample-image.png
+      description: Imagen JPG, PNG, WEBP o SVG (<= 5 MB)
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Retorna logoUrl pública en Supabase Storage', () => {
+        const body = pm.response.json();
+        pm.expect(body.logoUrl).to.be.a('string').and.not.empty;
+        pm.expect(body.branding.logoUrl).to.eql(body.logoUrl);
+      });
+    language: text/javascript
+order: 4000

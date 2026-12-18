@@ -1,0 +1,41 @@
+$kind: http-request
+description: "Exporta a PDF binario (application/pdf, A4 horizontal) el kardex de conductores. Sin driverId ni ciNumber genera el reporte global o historial por móvil (por defecto últimos 3 meses, máximo 93 días); con driverId o ciNumber genera la ficha individual y el kardex completo o por rango libre."
+url: "{{baseUrl}}/kardex/drivers/export/pdf?branchId={{branchId}}"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: "Sucursal a exportar (obligatorio para ADMIN en modo global; automático para BRANCH_ADMIN)"
+  - key: driverId
+    value: "{{driverId}}"
+    disabled: true
+    description: "Si se activa, genera ficha individual + kardex completo del conductor (rango libre)"
+  - key: ciNumber
+    value: "8345120"
+    disabled: true
+    description: "Alternativa a driverId para ficha individual por número de CI"
+  - key: ciComplement
+    value: "1A"
+    disabled: true
+    description: "Complemento opcional del CI junto a ciNumber"
+  - key: mobileNumber
+    value: "207"
+    disabled: true
+    description: "Filtro exacto por número de móvil (ideal para Historial por Móvil)"
+  - key: movementType
+    value: "SWAP"
+    disabled: true
+    description: "Filtro por tipo: ENTRY, EXIT, SWAP, MOBILE_NUMBER_CHANGE, DRIVER_EDIT, DOCUMENT_UPDATE, VERIFICATION_CHANGE"
+  - key: search
+    value: "Miranda"
+    disabled: true
+    description: "Búsqueda general por nombre, CI o número de móvil (modo global)"
+  - key: fromDate
+    value: "2026-10-01"
+    disabled: true
+    description: "Fecha inicial inclusive (YYYY-MM-DD o ISO-8601)"
+  - key: toDate
+    value: "2026-12-31"
+    disabled: true
+    description: "Fecha final inclusive (YYYY-MM-DD o ISO-8601)"
+order: 6000

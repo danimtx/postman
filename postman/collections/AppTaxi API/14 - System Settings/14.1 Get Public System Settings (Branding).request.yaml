@@ -1,0 +1,21 @@
+$kind: http-request
+description: Obtiene la configuración pública de branding del sistema (appName, logoUrl, supportPhone, supportPhoneCountryCode, supportPhoneNumber, supportEmail). No requiere JWT y por seguridad NO devuelve la URL del mapa.
+url: "{{baseUrl}}/system-settings"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna branding sin exponer URL del mapa', () => {
+        const body = pm.response.json();
+        pm.expect(body.branding).to.be.an('object');
+        pm.expect(body.branding.appName).to.be.a('string').and.not.empty;
+        pm.expect(body).to.not.have.property('map');
+        pm.expect(body).to.not.have.property('pmtilesUrl');
+      });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,28 @@
+$kind: http-request
+description: Actualiza o desactiva un móvil. Si driverIsOwner=false puedes enviar ownerPartnerId (socio externo) o ownerDriverId (conductor propietario), no ambos. Cambiar vehicleId o poner isActive:false libera automáticamente el vehículo anterior.
+url: "{{baseUrl}}/mobile-units/{{mobileUnitId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "driverIsOwner": false,
+      "ownerPartnerId": "{{partnerId}}",
+      "ownerDriverId": null,
+      "affiliateType": "INQUILINO",
+      "isActive": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Actualiza móvil correctamente', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.eql(pm.environment.get('mobileUnitId'));
+      });
+    language: text/javascript
+order: 9000

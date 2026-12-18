@@ -1,0 +1,3 @@
+$kind: collection
+description: Gestión y búsqueda (autocomplete) de socios o inquilinos propietarios de línea/vehículo.
+order: 8000

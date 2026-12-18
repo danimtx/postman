@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/mobile-groups"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna grupos de móviles y guarda mobileGroupId', () => {
+        const body = pm.response.json();
+        pm.expect(body).to.be.an('array').and.not.be.empty;
+        if (!pm.environment.get('mobileGroupId')) {
+          pm.environment.set('mobileGroupId', body[0].id);
+        }
+      });
+    language: text/javascript
+order: 1000

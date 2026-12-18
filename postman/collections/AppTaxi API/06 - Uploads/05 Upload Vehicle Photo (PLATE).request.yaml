@@ -1,0 +1,24 @@
+$kind: http-request
+description: "Sube y optimiza a WebP alta nitidez para OCR (<=1600px) la foto enfocada de la placa del vehículo. Acceso: ADMIN, BRANCH_ADMIN y DRIVER (únicamente el vehículo de su móvil activo)."
+url: "{{baseUrl}}/uploads/vehicle-photo/{{vehicleId}}/PLATE"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: ./postman/fixtures/sample-image.png
+      description: Imagen JPEG, PNG o WEBP enfocada de la placa - tag PLATE (<= 5 MB)
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Sube foto de placa (PLATE) y devuelve photoUrl pública', () => {
+        const body = pm.response.json();
+        pm.expect(body.tag).to.eql('PLATE');
+        pm.expect(body.photoUrl).to.be.a('string').and.not.empty;
+      });
+    language: text/javascript
+order: 5000

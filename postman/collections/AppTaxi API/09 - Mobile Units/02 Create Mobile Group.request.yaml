@@ -1,0 +1,28 @@
+$kind: http-request
+description: "Crea un nuevo grupo de móvil (opcionalmente con rango fijo de números rangeStart..rangeEnd, ej. Grupo A: 00-17)."
+url: "{{baseUrl}}/mobile-groups"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "AA",
+      "name": "Grupo AA",
+      "rangeStart": 211,
+      "rangeEnd": 225
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea grupo de móvil válido', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.code).to.be.a('string');
+      });
+    language: text/javascript
+order: 2000

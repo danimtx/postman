@@ -1,0 +1,55 @@
+$kind: http-request
+description: Lista liviana y búsqueda de móviles con paginación por cursor (id, mobileNumber, firstName, lastName, plate, groupCode, groupName). Búsqueda por número de móvil, placa o CI del conductor. Cambia limit a 25, 50 o 100 y usa cursor={{mobileUnitsNextCursor}}.
+url: "{{baseUrl}}/mobile-units?branchId={{branchId}}&limit=25"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: UUID de sucursal (solo aplica para ADMIN)
+  - key: limit
+    value: "25"
+    description: Cantidad de registros por página (25, 50 o 100; default 25)
+  - key: cursor
+    value: "{{mobileUnitsNextCursor}}"
+    disabled: true
+    description: Token cursor Base64URL devuelto en pagination.nextCursor para la siguiente página
+  - key: groupId
+    value: "{{mobileGroupId}}"
+    disabled: true
+    description: Filtrar por grupo de móvil (UUID)
+  - key: mobileTypeId
+    value: "{{mobileTypeId}}"
+    disabled: true
+    description: Filtrar por tipo de móvil (UUID)
+  - key: isActive
+    value: "true"
+    disabled: true
+    description: Filtrar por estado activo (true/false)
+  - key: search
+    value: "15"
+    disabled: true
+    description: Buscador únicamente por número de móvil, placa o CI del conductor
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna lista liviana de móviles paginada por cursor', () => {
+        const body = pm.response.json();
+        pm.expect(body.data).to.be.an('array');
+        pm.expect(body.pagination).to.be.an('object');
+        pm.expect(body.pagination.limit).to.be.a('number');
+        pm.expect(body.pagination.hasMore).to.be.a('boolean');
+        if (body.data.length > 0) {
+          pm.expect(body.data[0]).to.have.all.keys('id', 'mobileNumber', 'firstName', 'lastName', 'plate', 'groupCode', 'groupName');
+          if (!pm.environment.get('mobileUnitId')) {
+            pm.environment.set('mobileUnitId', body.data[0].id);
+          }
+        }
+        if (body.pagination.nextCursor) {
+          pm.environment.set('mobileUnitsNextCursor', body.pagination.nextCursor);
+        }
+      });
+    language: text/javascript
+order: 7000

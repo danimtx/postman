@@ -1,0 +1,16 @@
+$kind: http-request
+description: Edita horarios, nombre, color, orden, modo o estado de una plantilla de turno.
+url: "{{baseUrl}}/shifts/templates/{{shiftTemplateId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Mañana",
+      "startTime": "06:00",
+      "endTime": "12:00",
+      "color": "#3B82F6"
+    }
+order: 3000

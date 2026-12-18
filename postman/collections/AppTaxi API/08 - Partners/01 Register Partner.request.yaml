@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/partners"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "firstName": "Roberto",
+      "lastName": "Vargas Torrico",
+      "phoneCountryCode": "+591",
+      "phone": "71544332",
+      "entryDate": "2024-03-15",
+      "affiliateType": "SOCIO"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea socio/inquilino y guarda partnerId', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.affiliateType).to.be.oneOf(['SOCIO', 'INQUILINO']);
+        pm.expect(body.isActive).to.eql(true);
+        pm.environment.set('partnerId', body.id);
+      });
+    language: text/javascript
+order: 1000

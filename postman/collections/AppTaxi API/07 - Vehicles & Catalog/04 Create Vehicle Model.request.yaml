@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/vehicle-models"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "brandId": "{{vehicleBrandId}}",
+      "name": "Corolla"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea modelo de vehículo y guarda vehicleModelId', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.brandId).to.eql(pm.environment.get('vehicleBrandId'));
+        pm.environment.set('vehicleModelId', body.id);
+      });
+    language: text/javascript
+order: 4000

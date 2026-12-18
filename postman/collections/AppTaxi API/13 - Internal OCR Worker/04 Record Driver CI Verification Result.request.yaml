@@ -1,0 +1,24 @@
+$kind: http-request
+description: Registra el resultado de la verificación automática OCR del CI boliviano (APPROVED o REJECTED), guarda ciExpiresAt y audita en driver_kardex como Worker Automático.
+url: "{{baseUrl}}/internal/verifications/drivers/{{driverId}}/result"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Worker-Api-Key: "{{workerApiKey}}"
+auth:
+  type: noauth
+body:
+  type: json
+  content: |-
+    {
+      "snapshotHash": "{{snapshotHash}}",
+      "status": "APPROVED",
+      "notes": "CI verificado automáticamente (formato BIOMETRIC, vigente hasta 01/11/2028, confianza 99%).",
+      "detectedCiNumber": "1234567",
+      "detectedCiComplement": null,
+      "detectedFullName": "MARIA RENEE RODRIGUEZ GONZALEZ",
+      "ciExpiresAt": "2028-11-01",
+      "confidence": 0.99,
+      "ciFormat": "BIOMETRIC"
+    }
+order: 4000

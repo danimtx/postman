@@ -1,0 +1,3 @@
+$kind: collection
+description: Endpoints internos protegidos con X-Worker-Api-Key para el worker efímero OCR (verificación automática de placas y CI bolivianos).
+order: 13000

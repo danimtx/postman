@@ -1,0 +1,32 @@
+$kind: http-request
+description: Consulta el kardex completo de un conductor específico (enviando driverId o ciNumber) con rango de fechas opcional. Retorna la ficha del conductor, su asignación actual (móvil y vehículo si está activo) y su historial de kardex paginado por cursor con URLs firmadas de documentos históricos de CI.
+url: "{{baseUrl}}/kardex/drivers/by-driver?driverId={{driverId}}&limit=25"
+method: GET
+queryParams:
+  - key: driverId
+    value: "{{driverId}}"
+    description: UUID del conductor (users.id). Debes enviar driverId o ciNumber.
+  - key: ciNumber
+    value: "8345120"
+    disabled: true
+    description: Número de CI del conductor. Alternativa a driverId.
+  - key: ciComplement
+    value: "1A"
+    disabled: true
+    description: Complemento opcional del CI cuando se busca por ciNumber.
+  - key: limit
+    value: "25"
+    description: Cantidad de registros por página (1..100, default 25)
+  - key: fromDate
+    value: 2026-12-01
+    disabled: true
+    description: Fecha inicial inclusive (YYYY-MM-DD o ISO-8601)
+  - key: toDate
+    value: 2026-12-31
+    disabled: true
+    description: Fecha final inclusive (YYYY-MM-DD o ISO-8601)
+  - key: cursor
+    value: ""
+    disabled: true
+    description: Token cursor Base64URL devuelto en pagination.nextCursor
+order: 4000

@@ -1,14 +1,23 @@
 $kind: http-request
-url: "{{baseUrl}}/drivers/:id"
+description: Actualiza todos los campos editables del conductor (todos opcionales; email y phone se sincronizan con Supabase Auth; branchId solo editable por ADMIN general).
+url: "{{baseUrl}}/drivers/{{driverId}}"
 method: PATCH
 headers:
   Content-Type: application/json
-pathVariables:
-  id: "{{driverId}}"
 body:
   type: json
   content: |-
     {
+      "branchId": "{{branchId}}",
+      "firstName": "Juan Pablo",
+      "lastName": "Mamani Condori",
+      "email": "juan.conductor@taxiapp.bo",
+      "phoneCountryCode": "+591",
+      "phone": "72011224",
+      "birthDate": "1992-05-14",
+      "ciNumber": "8345120",
+      "ciComplement": "1A",
+      "ciIssuedDept": "LP",
       "address": "Zona Miraflores, Calle 3 #45",
       "affiliateType": "SOCIO_TITULAR"
     }

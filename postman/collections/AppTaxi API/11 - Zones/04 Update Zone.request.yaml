@@ -1,0 +1,15 @@
+$kind: http-request
+description: Actualiza nombre, color, estado o vértices de una zona existente. Si cambian las coordenadas o se reactiva, reaplica validación geométrica y auto-clip al ras según ZONES_AUTO_CLIP.
+url: "{{baseUrl}}/zones/{{zoneId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "LOS CHAPACOS NORTE",
+      "color": "#10B981",
+      "isActive": true
+    }
+order: 4000

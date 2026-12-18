@@ -1,0 +1,13 @@
+$kind: http-request
+description: Edita una asignación puntual del calendario (grupo, rango numérico, fecha o notas).
+url: "{{baseUrl}}/shifts/assignments/{{shiftAssignmentId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "notes": "Cambio por feriado"
+    }
+order: 7000

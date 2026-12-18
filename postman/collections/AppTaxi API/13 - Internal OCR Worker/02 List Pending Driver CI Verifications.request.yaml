@@ -1,0 +1,11 @@
+$kind: http-request
+description: Obtiene un lote de conductores en estado PENDING con anverso y reverso de CI cargados (URLs firmadas temporales).
+url: "{{baseUrl}}/internal/verifications/drivers/pending?limit=15"
+method: GET
+headers:
+  X-Worker-Api-Key: "{{workerApiKey}}"
+queryParams:
+  limit: "15"
+auth:
+  type: noauth
+order: 2000

@@ -1,0 +1,5 @@
+$kind: http-request
+description: Obtiene el detalle de una zona/polígono específica por su UUID.
+url: "{{baseUrl}}/zones/{{zoneId}}"
+method: GET
+order: 2000

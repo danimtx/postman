@@ -9,11 +9,13 @@ body:
     {
       "firstName": "Ana",
       "lastName": "Pérez Mamani",
+      "phoneCountryCode": "+591",
       "phone": "70012345",
       "email": "ana.perez@correo.com",
       "password": "MiPassword123*",
       "defaultPaymentMethod": "CASH",
       "emergencyContactName": "Luis Pérez",
+      "emergencyContactPhoneCountryCode": "+591",
       "emergencyContactPhone": "71500002"
     }
 auth:

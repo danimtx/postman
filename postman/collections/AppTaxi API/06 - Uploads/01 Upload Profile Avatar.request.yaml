@@ -1,17 +1,19 @@
 $kind: http-request
-url: "{{baseUrl}}/uploads/profile-avatar?targetUserId={{driverId}}"
+description: Sube y optimiza a WebP (<=512px) la foto de perfil en el bucket público avatars. Si se omite targetUserId, actualiza la foto del usuario del token; ADMIN/BRANCH_ADMIN pueden habilitar targetUserId para subir la foto de otro usuario/conductor.
+url: "{{baseUrl}}/uploads/profile-avatar"
 method: POST
 queryParams:
   - key: targetUserId
     value: "{{driverId}}"
-    description: Opcional para ADMIN/BRANCH_ADMIN; si se desactiva actualiza el avatar del usuario autenticado
+    disabled: true
+    description: Opcional para ADMIN/BRANCH_ADMIN; si se desactiva actualiza el avatar del usuario autenticado (token)
 body:
   type: formdata
   content:
     - type: file
       key: file
       src: ./postman/fixtures/sample-image.png
-      contentType: image/png
+      description: Imagen JPEG, PNG o WEBP (<= 5 MB)
 scripts:
   - type: afterResponse
     code: |-

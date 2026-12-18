@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/vehicle-models?brandId={{vehicleBrandId}}"
+method: GET
+queryParams:
+  - key: brandId
+    value: "{{vehicleBrandId}}"
+    description: UUID de la marca para filtrar modelos en cascada (opcional)
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna catálogo de modelos de vehículos', () => {
+        const body = pm.response.json();
+        pm.expect(body).to.be.an('array');
+        if (body.length > 0 && !pm.environment.get('vehicleModelId')) {
+          pm.environment.set('vehicleModelId', body[0].id);
+        }
+      });
+    language: text/javascript
+order: 3000

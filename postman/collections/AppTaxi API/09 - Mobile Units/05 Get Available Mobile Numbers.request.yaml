@@ -1,0 +1,36 @@
+$kind: http-request
+description: Retorna los números de móvil ocupados y disponibles en un rango para la sucursal. Si se envía groupId y el grupo tiene rango configurado, toma automáticamente su rangeStart..rangeEnd.
+url: "{{baseUrl}}/mobile-units/available-numbers?branchId={{branchId}}"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: Obligatorio para ADMIN; automático para BRANCH_ADMIN
+  - key: groupId
+    value: "{{mobileGroupId}}"
+    disabled: true
+    description: UUID opcional del grupo para usar automáticamente su rango (rangeStart..rangeEnd)
+  - key: from
+    value: "0"
+    disabled: true
+    description: Número inicial (>= 0)
+  - key: to
+    value: "17"
+    disabled: true
+    description: Número final inclusive (>= from, máx. 500 de amplitud)
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna números ocupados y disponibles y guarda mobileNumber', () => {
+        const body = pm.response.json();
+        pm.expect(body.occupiedNumbers).to.be.an('array');
+        pm.expect(body.availableNumbers).to.be.an('array');
+        if (body.availableNumbers.length > 0) {
+          pm.environment.set('mobileNumber', body.availableNumbers[0]);
+        }
+      });
+    language: text/javascript
+order: 5000

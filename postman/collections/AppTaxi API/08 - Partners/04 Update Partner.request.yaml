@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/partners/{{partnerId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Roberto",
+      "lastName": "Vargas Torrico",
+      "phoneCountryCode": "+591",
+      "phone": "71544339",
+      "entryDate": "2024-03-15",
+      "affiliateType": "SOCIO",
+      "isActive": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Actualiza datos del socio/inquilino', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.eql(pm.environment.get('partnerId'));
+      });
+    language: text/javascript
+order: 4000

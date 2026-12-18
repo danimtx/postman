@@ -1,0 +1,21 @@
+$kind: http-request
+description: Crea una plantilla de turno personalizada en la sucursal.
+url: "{{baseUrl}}/shifts/templates"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "code": "EXTRA",
+      "name": "Refuerzo",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "crossesMidnight": false,
+      "assignmentMode": "GROUP",
+      "color": "#8B5CF6",
+      "sortOrder": 4
+    }
+order: 2000

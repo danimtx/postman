@@ -1,0 +1,15 @@
+$kind: http-request
+description: Obtiene plantillas y asignaciones del calendario de turnos para un rango de fechas (Mes / Semana / Agenda).
+url: "{{baseUrl}}/shifts/calendar?branchId={{branchId}}&fromDate=2026-12-01&toDate=2026-12-31"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: Obligatorio para ADMIN; automático para BRANCH_ADMIN
+  - key: fromDate
+    value: "2026-12-01"
+    description: Fecha inicial YYYY-MM-DD
+  - key: toDate
+    value: "2026-12-31"
+    description: Fecha final YYYY-MM-DD (máximo 93 días)
+order: 4000

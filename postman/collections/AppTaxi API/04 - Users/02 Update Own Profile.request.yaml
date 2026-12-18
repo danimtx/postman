@@ -9,6 +9,7 @@ body:
     {
       "firstName": "Administrador",
       "lastName": "General",
+      "phoneCountryCode": "+591",
       "phone": "70000000"
     }
 scripts:

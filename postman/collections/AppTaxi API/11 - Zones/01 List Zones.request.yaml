@@ -1,0 +1,17 @@
+$kind: http-request
+description: Lista todas las zonas/polígonos de la sucursal con sus coordenadas, centroide (center) y área en m² (areaSqm) para renderizar el mapa y el panel de gestión.
+url: "{{baseUrl}}/zones?branchId={{branchId}}"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: Filtro opcional de sucursal para ADMIN (para BRANCH_ADMIN es automático)
+  - key: search
+    value: Chapacos
+    disabled: true
+    description: Búsqueda parcial por nombre de zona
+  - key: isActive
+    value: "true"
+    disabled: true
+    description: Filtra por zonas activas (true) o inactivas (false)
+order: 1000

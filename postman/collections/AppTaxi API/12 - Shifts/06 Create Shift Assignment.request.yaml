@@ -1,0 +1,17 @@
+$kind: http-request
+description: Crea (o sobrescribe con overwrite=true) una asignación manual de turno para una fecha específica.
+url: "{{baseUrl}}/shifts/assignments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "shiftTemplateId": "{{shiftTemplateId}}",
+      "shiftDate": "2026-12-08",
+      "mobileGroupId": "{{mobileGroupId}}",
+      "notes": "Asignación manual",
+      "overwrite": false
+    }
+order: 6000

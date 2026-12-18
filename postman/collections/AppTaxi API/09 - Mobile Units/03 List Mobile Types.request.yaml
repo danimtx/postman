@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/mobile-types"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Retorna tipos de móvil y guarda mobileTypeId', () => {
+        const body = pm.response.json();
+        pm.expect(body).to.be.an('array').and.not.be.empty;
+        if (!pm.environment.get('mobileTypeId')) {
+          pm.environment.set('mobileTypeId', body[0].id);
+        }
+      });
+    language: text/javascript
+order: 3000

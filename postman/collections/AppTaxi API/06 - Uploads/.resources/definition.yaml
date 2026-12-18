@@ -1,3 +1,3 @@
 $kind: collection
-description: Subida de foto de perfil (bucket público avatars) y fotos de CI anverso/reverso (bucket privado driver-documents).
+description: "Subida de imágenes a Supabase Storage: foto de perfil (bucket público avatars), fotos de CI anverso/reverso (bucket privado driver-documents) y fotos etiquetadas de vehículo (bucket público vehicles: FRONT, BACK, SIDE_LEFT, SIDE_RIGHT, INTERIOR, PLATE)."
 order: 6000

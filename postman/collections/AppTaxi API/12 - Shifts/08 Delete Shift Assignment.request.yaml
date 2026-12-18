@@ -1,0 +1,5 @@
+$kind: http-request
+description: Elimina definitivamente una asignación puntual del calendario.
+url: "{{baseUrl}}/shifts/assignments/{{shiftAssignmentId}}"
+method: DELETE
+order: 8000

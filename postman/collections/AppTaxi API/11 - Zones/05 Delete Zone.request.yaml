@@ -1,0 +1,5 @@
+$kind: http-request
+description: Elimina definitivamente una zona/polígono por su UUID.
+url: "{{baseUrl}}/zones/{{zoneId}}"
+method: DELETE
+order: 5000

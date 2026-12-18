@@ -1,0 +1,24 @@
+$kind: http-request
+description: "Sube y optimiza a WebP (<=1280px) foto frontal del vehículo (portada). Acceso: ADMIN, BRANCH_ADMIN y DRIVER (únicamente el vehículo de su móvil activo). Tags válidos: FRONT, BACK, SIDE_LEFT, SIDE_RIGHT, INTERIOR, PLATE."
+url: "{{baseUrl}}/uploads/vehicle-photo/{{vehicleId}}/FRONT"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: ./postman/fixtures/sample-image.png
+      description: Imagen JPEG, PNG o WEBP del vehículo - tag FRONT (<= 5 MB)
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Sube foto frontal (FRONT) y devuelve photoUrl pública', () => {
+        const body = pm.response.json();
+        pm.expect(body.tag).to.eql('FRONT');
+        pm.expect(body.photoUrl).to.be.a('string').and.not.empty;
+      });
+    language: text/javascript
+order: 4000

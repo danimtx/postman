@@ -1,0 +1,38 @@
+$kind: http-request
+description: Crea un nuevo móvil emparejando conductor + vehículo + grupo + tipo + propietario. Si driverIsOwner=true usa los datos del conductor; si driverIsOwner=false envía ownerPartnerId (socio externo) O ownerDriverId (otro conductor registrado), no ambos.
+url: "{{baseUrl}}/mobile-units"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "mobileNumber": "{{mobileNumber}}",
+      "driverId": "{{driverId}}",
+      "vehicleId": "{{vehicleId}}",
+      "groupId": "{{mobileGroupId}}",
+      "mobileTypeId": "{{mobileTypeId}}",
+      "driverIsOwner": true,
+      "ownerPartnerId": null,
+      "ownerDriverId": null,
+      "entryDate": "2026-11-30",
+      "affiliateType": "SOCIO"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea móvil activo y guarda mobileUnitId', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.isActive).to.eql(true);
+        pm.expect(body.driver).to.be.an('object');
+        pm.expect(body.vehicle).to.be.an('object');
+        pm.environment.set('mobileUnitId', body.id);
+      });
+    language: text/javascript
+order: 6000

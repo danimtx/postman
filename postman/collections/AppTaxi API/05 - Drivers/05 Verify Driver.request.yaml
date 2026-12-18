@@ -1,10 +1,8 @@
 $kind: http-request
-url: "{{baseUrl}}/drivers/:id/verify"
+url: "{{baseUrl}}/drivers/{{driverId}}/verify"
 method: PATCH
 headers:
   Content-Type: application/json
-pathVariables:
-  id: "{{driverId}}"
 body:
   type: json
   content: |-

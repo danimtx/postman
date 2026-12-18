@@ -1,0 +1,32 @@
+$kind: http-request
+description: "Registra un nuevo vehículo indicando solo modelId (la marca se deduce automáticamente del modelo). Acceso: ADMIN (branchId obligatorio) y BRANCH_ADMIN."
+url: "{{baseUrl}}/vehicles"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "modelId": "{{vehicleModelId}}",
+      "plate": "2458-XYZ",
+      "year": 2021,
+      "color": "Blanco Perla"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea vehículo disponible (isAssigned = false) y guarda vehicleId', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.plate).to.be.a('string');
+        pm.expect(body.status).to.eql('ACTIVE');
+        pm.expect(body.isAssigned).to.eql(false);
+        pm.environment.set('vehicleId', body.id);
+      });
+    language: text/javascript
+order: 5000

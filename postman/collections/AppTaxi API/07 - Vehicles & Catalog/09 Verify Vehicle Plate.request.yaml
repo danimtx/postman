@@ -1,0 +1,14 @@
+$kind: http-request
+description: Aprueba, rechaza o marca pendiente la verificación de la placa del vehículo (PENDING | APPROVED | REJECTED). Registra automáticamente PLATE_VERIFICATION_CHANGE en el kardex de vehículos. Requiere foto PLATE vigente para aprobar.
+url: "{{baseUrl}}/vehicles/{{vehicleId}}/verify-plate"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "APPROVED",
+      "notes": "Placa verificada correctamente contra la fotografía cargada"
+    }
+order: 9000

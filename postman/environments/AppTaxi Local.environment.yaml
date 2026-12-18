@@ -1,32 +1,68 @@
 name: AppTaxi Local
 values:
   - key: baseUrl
-    value: http://localhost:3000/api/v1
+    value: 'http://localhost:3000/api/v1'
     description: URL base del backend NestJS de AppTaxi
   - key: adminIdentifier
     value: admin@taxiapp.bo
     description: Email o celular del ADMIN global (seed inicial)
   - key: adminPassword
-    value: ""
+    value: ''
     description: Contraseña del ADMIN global (completar antes de ejecutar Login)
   - key: accessToken
-    value: ""
+    value: ''
     description: JWT Access Token guardado automáticamente por Login / Refresh Token
   - key: refreshToken
-    value: ""
+    value: ''
     description: Refresh Token guardado automáticamente por Login / Refresh Token
   - key: branchId
-    value: ""
+    value: ''
     description: UUID de sucursal (capturado automáticamente por List Branches)
   - key: branchAdminId
-    value: ""
+    value: ''
     description: UUID de BRANCH_ADMIN (capturado por Create Branch Admin)
   - key: driverId
-    value: ""
+    value: ''
     description: UUID de DRIVER (capturado por Register Driver)
+  - key: driversNextCursor
+    value: ''
+    description: Cursor Base64URL de paginación (capturado automáticamente por List Drivers)
   - key: passengerId
-    value: ""
+    value: ''
     description: UUID de PASSENGER (capturado por Register Passenger)
   - key: newBranchId
-    value: ""
+    value: ''
     description: UUID de sucursal creada por Create Branch
+  - key: vehicleBrandId
+    value: ''
+    description: UUID de marca de vehículo (capturado por List/Create Vehicle Brand)
+  - key: vehicleModelId
+    value: ''
+    description: UUID de modelo de vehículo (capturado por List/Create Vehicle Model)
+  - key: vehicleId
+    value: ''
+    description: UUID de vehículo (capturado por Register/List Vehicles)
+  - key: vehiclesNextCursor
+    value: ''
+    description: Cursor Base64URL de paginación (capturado automáticamente por List Vehicles)
+  - key: partnerId
+    value: ''
+    description: UUID de socio/inquilino propietario (capturado por Register/List Partners)
+  - key: partnersNextCursor
+    value: ''
+    description: Cursor Base64URL de paginación (capturado automáticamente por List Partners)
+  - key: mobileGroupId
+    value: ''
+    description: UUID de grupo de móvil A-Z (capturado por List Mobile Groups)
+  - key: mobileTypeId
+    value: ''
+    description: UUID de tipo de móvil (capturado por List Mobile Types)
+  - key: mobileNumber
+    value: '15'
+    description: Número de móvil disponible (actualizado por Get Available Mobile Numbers)
+  - key: mobileUnitId
+    value: ''
+    description: UUID de móvil activo (capturado por Create/List Mobile Units)
+  - key: mobileUnitsNextCursor
+    value: ''
+    description: Cursor Base64URL de paginación (capturado automáticamente por List Mobile Units)

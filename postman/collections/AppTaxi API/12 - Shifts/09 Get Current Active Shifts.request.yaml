@@ -1,0 +1,13 @@
+$kind: http-request
+description: Devuelve el turno o turnos activos en el momento actual (hora Bolivia America/La_Paz, soporta turnos nocturnos que cruzan medianoche).
+url: "{{baseUrl}}/shifts/current?branchId={{branchId}}"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: Obligatorio para ADMIN; automático para BRANCH_ADMIN y DRIVER
+  - key: at
+    value: 2026-12-02T02:30:00-04:00
+    disabled: true
+    description: Fecha/hora ISO-8601 opcional para simular un instante específico
+order: 9000

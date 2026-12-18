@@ -1,4 +1,5 @@
 $kind: http-request
+description: "Registra cuenta y perfil completo de conductor. El correo es obligatorio; el servidor genera automáticamente la contraseña temporal y la envía vía Brevo (mustChangePassword=true). Acceso: ADMIN y BRANCH_ADMIN."
 url: "{{baseUrl}}/drivers"
 method: POST
 headers:
@@ -10,9 +11,9 @@ body:
       "branchId": "{{branchId}}",
       "firstName": "Juan Pablo",
       "lastName": "Mamani Condori",
-      "email": "juan.conductor@taxiapp.bo",
+      "email": "juan.conductor.demo@taxiapp.bo",
+      "phoneCountryCode": "+591",
       "phone": "72011223",
-      "password": "Conductor2026*",
       "birthDate": "1992-05-14",
       "ciNumber": "8345120",
       "ciComplement": "1A",
@@ -26,9 +27,10 @@ scripts:
       pm.test('Status 201 Created', () => {
         pm.response.to.have.status(201);
       });
-      pm.test('Crea conductor con perfil y CI boliviano', () => {
+      pm.test('Crea conductor con perfil, CI boliviano y mustChangePassword=true', () => {
         const body = pm.response.json();
         pm.expect(body.user.role).to.eql('DRIVER');
+        pm.expect(body.user.mustChangePassword).to.eql(true);
         pm.expect(body.profile.ciFormatted).to.eql('8345120-1A LP');
         pm.expect(body.profile.verificationStatus).to.eql('PENDING');
         pm.environment.set('driverId', body.user.id);

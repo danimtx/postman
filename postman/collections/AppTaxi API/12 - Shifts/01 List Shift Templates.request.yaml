@@ -1,0 +1,9 @@
+$kind: http-request
+description: Lista las plantillas de turnos de la sucursal (siembra DÍA, TARDE y NOCHE automáticamente si aún no existen).
+url: "{{baseUrl}}/shifts/templates?branchId={{branchId}}"
+method: GET
+queryParams:
+  - key: branchId
+    value: "{{branchId}}"
+    description: Obligatorio para ADMIN; automático para BRANCH_ADMIN
+order: 1000

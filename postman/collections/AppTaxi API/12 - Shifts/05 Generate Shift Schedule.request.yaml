@@ -1,0 +1,26 @@
+$kind: http-request
+description: Genera automáticamente la rotación de turnos de un mes o rango (grupos para Día/Tarde alternando ciclos, y bloques numéricos para Noche).
+url: "{{baseUrl}}/shifts/generate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "branchId": "{{branchId}}",
+      "fromDate": "2026-12-01",
+      "toDate": "2026-12-31",
+      "overwrite": false,
+      "dayGroups": {
+        "startingGroupIndex": 0,
+        "alternateDayAfternoonOnCycle": true
+      },
+      "nightRange": {
+        "minMobileNumber": 0,
+        "maxMobileNumber": 210,
+        "blockSize": 10,
+        "startNumber": 129
+      }
+    }
+order: 5000

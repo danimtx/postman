@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/mobile-types"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Camioneta",
+      "description": "Vehículo tipo camioneta 4x4"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Crea tipo de móvil válido', () => {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.name).to.be.a('string');
+      });
+    language: text/javascript
+order: 4000
